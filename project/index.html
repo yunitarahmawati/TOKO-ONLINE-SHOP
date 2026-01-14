@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Violete Shop - Toko Online Native</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Violete Shop</a>
+            <ul class="nav-links">
+                <li><a href="#">Beranda</a></li>
+                <li><a href="#produk">Produk</a></li>
+                <li class="cart-icon" id="openCart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->-
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Selamat Datang di Violete Shop</h1>
+            <p>Belanja produk berkualitas dengan harga terbaik. Pengiriman cepat & aman.</p>
+            <a href="#produk" class="btn-primary">Belanja Sekarang</a>
+        </div>
+    </section>
+
+    <!-- Filter & Produk -->
+    <section class="section" id="produk">
+        <div class="container">
+            <h2 class="section-title">Produk Kami</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">Semua</button>
+                <button class="filter-btn" data-category="elektronik">Elektronik</button>
+                <button class="filter-btn" data-category="fashion">Fashion</button>
+                <button class="filter-btn" data-category="rumah">Rumah Tangga</button>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- Produk diisi oleh JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Keranjang -->
+<div class="modal" id="cartModal">
+  <div class="modal-content">
+      <div class="modal-header">
+          <h3>Keranjang Belanja</h3>
+          <span class="close" id="closeCart">×</span>
+      </div>
+      <div class="modal-body" id="cartItems">
+          <p class="text-center text-muted">Keranjang kosong</p>
+      </div>
+      <div class="modal-footer">
+          <div class="total-price">
+              <strong>Total:</strong> <span id="cartTotal">Rp 0</span>
+          </div>
+          <button class="btn-danger" id="clearCart">Kosongkan</button>
+          <button class="btn-print" id="printReceipt">Cetak Struk</button>
+      </div>
+  </div>
+</div>
+
+<!-- AREA CETAK STRUK (HIDDEN DI LAYAR) -->
+<div id="printArea" style="display: none;"></div>
+
+<!-- ... footer dan script tetap sama ... -->
+
+    <!-- Modal Detail Produk -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <span class="close" id="closeDetail">×</span>
+            <img src="" alt="" class="detail-img" id="detailImg">
+            <h3 id="detailTitle"></h3>
+            <p class="category" id="detailCategory"></p>
+            <p id="detailDesc"></p>
+            <p class="price" id="detailPrice"></p>
+            <button class="btn-primary w-100" id="addFromDetail">Tambah ke Keranjang</button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2025 Violete Shop. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
